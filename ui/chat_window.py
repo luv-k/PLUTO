@@ -8,6 +8,12 @@ from PyQt6.QtGui import QFont, QKeyEvent
 from core.voice import speak, listen_once
 from core.brain import get_response
 
+_voice_enabled = True
+
+def set_voice(enabled: bool):
+    global _voice_enabled
+    _voice_enabled = enabled
+
 
 class WorkerThread(QThread):
     response_ready = pyqtSignal(str)
@@ -254,11 +260,11 @@ class ChatWindow(QWidget):
             self.send_message()
 
     def on_response(self, response: str):
-        self.history.append({"role": "user", "content": self.worker.user_input})
-        self.history.append({"role": "assistant", "content": response})
         self.append_message("PLUTO", response)
         self.status_label.setText("")
         self.worker = None
+        if _voice_enabled:
+            speak(response)
 
     def append_message(self, sender: str, message: str):
         cursor = self.chat_display.textCursor()

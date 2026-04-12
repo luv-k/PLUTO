@@ -207,6 +207,62 @@ def handle_slash(text: str) -> str | None:
             ])
             return response.content
         return content[:3000] + "..." if len(content) > 3000 else content
+    
+    if command == "/task":
+        from core.tasks import add_task, list_tasks, complete_task, delete_task
+
+        sub = prompt.strip().split(" ", 1)
+        subcmd = sub[0].lower() if sub else ""
+        rest = sub[1].strip() if len(sub) > 1 else ""
+
+        if subcmd == "add":
+            # /task add Buy groceries --due 2024-12-01
+            if "--due" in rest:
+                parts = rest.split("--due")
+                title = parts[0].strip()
+                deadline = parts[1].strip()
+            else:
+                title = rest
+                deadline = None
+            if not title:
+                return "Usage: /task add <title> [--due <date>]"
+            return add_task(title, deadline)
+
+        elif subcmd == "list":
+            show_done = "--all" in rest
+            return list_tasks(show_done)
+
+        elif subcmd == "done":
+            if not rest.isdigit():
+                return "Usage: /task done <id>"
+            return complete_task(int(rest))
+
+        elif subcmd == "delete":
+            if not rest.isdigit():
+                return "Usage: /task delete <id>"
+            return delete_task(int(rest))
+
+        else:
+            return (
+                "Task commands:\n"
+                "/task add <title> [--due <date>]  — add a task\n"
+                "/task list                         — show pending tasks\n"
+                "/task list --all                   — show all tasks\n"
+                "/task done <id>                    — mark complete\n"
+                "/task delete <id>                  — delete a task"
+            )
+
+    if command == "/voice":
+        if prompt.lower() in ("true", "on", "1"):
+            from ui.chat_window import set_voice
+            set_voice(True)
+            return "Voice responses enabled."
+        elif prompt.lower() in ("false", "off", "0"):
+            from ui.chat_window import set_voice
+            set_voice(False)
+            return "Voice responses disabled."
+        else:
+            return "Usage: /voice true or /voice false"
 
     if command == "/remember":
         if not prompt:
