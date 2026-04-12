@@ -297,4 +297,5 @@ class ChatWindow(QWidget):
         self.append_message("PLUTO", response)
         self.status_label.setText("")
         self.worker = None
-        speak(response)  # PLUTO speaks the response
+        if _voice_enabled:
+            speak(response)  
