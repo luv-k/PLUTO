@@ -7,7 +7,7 @@ from core.tools import recall_facts
 # apps to open on startup — user can customize this
 STARTUP_APPS = [
      "code",           # VS Code
-     "chrome",         # Chrome
+     "start chrome",         # Chrome
     # "notepad",        # Notepad
 ]
 
