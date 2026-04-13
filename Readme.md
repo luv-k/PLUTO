@@ -71,7 +71,7 @@ Think Jarvis, but yours.
 
 **1. Clone the repo**
 ```bash
-git clone https://github.com/yourusername/pluto.git
+git clone https://github.com/luv-k/pluto.git
 cd pluto
 ```
 
