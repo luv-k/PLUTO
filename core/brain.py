@@ -78,6 +78,22 @@ def handle_slash(text: str) -> str | None:
     show = "--show" in flags
     save = "--save" in flags
 
+
+    if command == "/startup":
+        from core.autostart import enable_autostart, disable_autostart, is_autostart_enabled
+        if prompt.lower() in ("true", "on", "enable"):
+            enable_autostart()
+            return "PLUTO will now start automatically with Windows."
+        elif prompt.lower() in ("false", "off", "disable"):
+            disable_autostart()
+            return "PLUTO will no longer start with Windows."
+        else:
+            status = "enabled" if is_autostart_enabled() else "disabled"
+            return (
+                f"Startup is currently {status}.\n"
+                "Use /startup enable or /startup disable"
+            )
+
     if command == "/screen":
         from core.vision import WindowCapture, save_frame_to_tmp, ask_vision
         import os, shutil

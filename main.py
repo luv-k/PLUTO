@@ -1,6 +1,6 @@
 import sys
 import threading
-from PyQt6.QtWidgets import QApplication
+from PyQt6.QtWidgets import QApplication, QMessageBox
 from ui.chat_window import ChatWindow
 from ui.tray import build_tray
 
@@ -8,6 +8,17 @@ from ui.tray import build_tray
 def main():
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
+
+    # health check before anything
+    from core.health import check_health
+    ok, message = check_health()
+    if not ok:
+        msg = QMessageBox()
+        msg.setWindowTitle("PLUTO — Setup Required")
+        msg.setText(message)
+        msg.setIcon(QMessageBox.Icon.Warning)
+        msg.exec()
+        sys.exit(1)
 
     window = ChatWindow()
 
